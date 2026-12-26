@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Black Unicorn BK</title>
+<meta name="description" content="Pom slides from Brooklyn, with poms made by hand from Ankara fabric. See the gallery and pre-order your own pair.">
+<meta property="og:title" content="Black Unicorn BK">
+<meta property="og:description" content="Pom slides from Brooklyn, with poms made by hand from Ankara fabric.">
+<link rel="icon" href="favicon.png">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body id="top">
+<a class="skip" href="#gallery">Skip to the gallery</a>
+
+<header class="bar">
+  <nav aria-label="Main">
+    <div><a href="#gallery">Gallery</a><a href="about.html">About us</a></div>
+    <a class="logo" href="#top"><img src="media/logo.png" alt="Black Unicorn BK" width="640" height="624"></a>
+    <a href="#preorder">Pre-order</a>
+  </nav>
+</header>
+
+<main>
+<div id="opening"></div>
+
+<section class="intro">
+  <div>
+    <blockquote>“Color allows us to tap into the beauty of who we truly are.”</blockquote>
+    <h1>Handmade Ankara fabric poms from Brooklyn. They come off, so one pair of slides can wear them all.</h1>
+  </div>
+  <div class="offer">
+    <dl>
+      <div><dt>Slides with poms</dt><dd id="pSlides"></dd></div>
+      <div><dt>Extra poms</dt><dd id="pPoms"></dd></div>
+    </dl>
+    <a class="btn" href="#preorder">Pre-order yours</a>
+  </div>
+</section>
+
+<section id="gallery">
+  <div class="ghead">
+    <h2>Work</h2>
+    <p>These are pairs we've already made. Use them for ideas, then pre-order the one you want.</p>
+  </div>
+  <div id="works"></div>
+</section>
+
+<section id="preorder" class="order">
+  <div class="side">
+    <h2>Pre-order yours</h2>
+    <p>Tell us your colors, your style or the photo you love, and we'll make your pair by hand.</p>
+    <img id="shot" src="media/patchwork-poms.jpg" alt="A pair of red, green and gold pom slides">
+  </div>
+
+  <form id="form" novalidate>
+    <label>What do you want your poms to look like?<textarea id="design" name="design" rows="4" maxlength="1500" required aria-describedby="designHint"></textarea><small id="designHint">Colors, prints, a mood, an outfit you're matching. Anything helps.</small></label>
+    <fieldset><legend>Any of our work you like? (optional)</legend><div id="likes"></div></fieldset>
+    <fieldset class="counts"><legend>How many?</legend>
+      <div class="count"><label for="slides">Slides with poms</label><span id="eSlides"></span><div class="step"><button type="button" data-for="slides" data-by="-1" aria-label="One less pair of slides">&minus;</button><input id="slides" name="slides" type="number" min="0" max="50" value="1" inputmode="numeric" required><button type="button" data-for="slides" data-by="1" aria-label="One more pair of slides">+</button></div></div>
+      <div class="count"><label for="poms">Extra poms</label><span id="ePoms"></span><div class="step"><button type="button" data-for="poms" data-by="-1" aria-label="One less extra poms">&minus;</button><input id="poms" name="poms" type="number" min="0" max="50" value="0" inputmode="numeric" required><button type="button" data-for="poms" data-by="1" aria-label="One more extra poms">+</button></div></div>
+    </fieldset>
+    <div class="row">
+      <label id="sizeBox">Shoe size (US women's)<select id="size" name="size" required></select></label>
+      <label>When do you want it?<input id="date" name="date" type="date" required aria-describedby="dateHint"><small id="dateHint"></small></label>
+      <label>Your name<input id="name" name="name" autocomplete="name" maxlength="100" required></label>
+      <label>Email<input id="email" name="email" type="email" autocomplete="email" maxlength="150" required></label>
+      <label>Phone (optional)<input id="phone" name="phone" type="tel" autocomplete="tel" maxlength="30"></label>
+    </div>
+    <label class="hp" aria-hidden="true">Leave this empty<input id="website" name="website" tabindex="-1" autocomplete="off"></label>
+    <div class="price" aria-live="polite">
+      <strong id="price"></strong>
+      <span>You don't pay today. We'll go over your design with you first.</span>
+    </div>
+    <p id="error" class="error" role="alert"></p>
+    <button class="btn" id="send" type="submit">Send pre-order</button>
+  </form>
+
+  <div id="done" class="done" tabindex="-1" hidden>
+    <h2 id="doneTitle"></h2>
+    <p id="doneText"></p>
+    <pre id="summary"></pre>
+    <div class="actions">
+      <button class="btn" id="copy" type="button" hidden>Copy the order</button>
+      <a class="btn alt" id="dm" target="_blank" rel="noopener" hidden>Open Instagram</a>
+      <button class="btn alt" id="again" type="button"></button>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <span>Black Unicorn BK</span>
+  <span>Brooklyn, New York</span>
+  <a id="fInsta" aria-label="Black Unicorn BK on Instagram"><svg viewBox="0 0 16 16" width="26" height="26" fill="currentColor" aria-hidden="true"><path d="M8 0C5.829 0 5.556.01 4.703.048 3.85.088 3.269.222 2.76.42a3.9 3.9 0 0 0-1.417.923A3.9 3.9 0 0 0 .42 2.76C.222 3.268.087 3.85.048 4.7.01 5.555 0 5.827 0 8.001c0 2.172.01 2.444.048 3.297.04.852.174 1.433.372 1.942.205.526.478.972.923 1.417.444.445.89.719 1.416.923.51.198 1.09.333 1.942.372C5.555 15.99 5.827 16 8 16s2.444-.01 3.298-.048c.851-.04 1.434-.174 1.943-.372a3.9 3.9 0 0 0 1.416-.923c.445-.445.718-.891.923-1.417.197-.509.332-1.09.372-1.942C15.99 10.445 16 10.173 16 8s-.01-2.445-.048-3.299c-.04-.851-.175-1.433-.372-1.941a3.9 3.9 0 0 0-.923-1.417A3.9 3.9 0 0 0 13.24.42c-.51-.198-1.092-.333-1.943-.372C10.443.01 10.172 0 7.998 0zm-.717 1.442h.718c2.136 0 2.389.007 3.232.046.78.035 1.204.166 1.486.275.373.145.64.319.92.599s.453.546.598.92c.11.281.24.705.275 1.485.039.843.047 1.096.047 3.231s-.008 2.389-.047 3.232c-.035.78-.166 1.203-.275 1.485a2.5 2.5 0 0 1-.599.919c-.28.28-.546.453-.92.598-.28.11-.704.24-1.485.276-.843.038-1.096.047-3.232.047s-2.39-.009-3.233-.047c-.78-.036-1.203-.166-1.485-.276a2.5 2.5 0 0 1-.92-.598 2.5 2.5 0 0 1-.6-.92c-.109-.281-.24-.705-.275-1.485-.038-.843-.046-1.096-.046-3.233s.008-2.388.046-3.231c.036-.78.166-1.204.276-1.486.145-.373.319-.64.599-.92s.546-.453.92-.598c.282-.11.705-.24 1.485-.276.738-.034 1.024-.044 2.515-.045zm4.988 1.328a.96.96 0 1 0 0 1.92.96.96 0 0 0 0-1.92m-4.27 1.122a4.109 4.109 0 1 0 0 8.217 4.109 4.109 0 0 0 0-8.217m0 1.441a2.667 2.667 0 1 1 0 5.334 2.667 2.667 0 0 1 0-5.334"/></svg></a>
+</footer>
+
+<dialog id="viewer" aria-label="Full screen view">
+  <div class="vtop"><span id="vCount"></span><button type="button" id="vPrev">Back</button><button type="button" id="vNext">Next</button><button type="button" id="vClose">Close</button></div>
+  <img id="vImg" alt="">
+  <button type="button" id="vLike" class="btn">I want something like this</button>
+</dialog>
+
+<script src="js/shop.js"></script>
+<script src="js/footer.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
