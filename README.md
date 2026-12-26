@@ -1,49 +1,45 @@
 # Black Unicorn BK
 
-Plain HTML, CSS and JavaScript. No build step. The website is everything in `public/`.
+The website for Black Unicorn BK, a Brooklyn brand that makes pom slides with poms made by hand from Ankara fabric.
 
-To look at it on your computer, open `public/index.html` in a browser.
+![Three pairs of Black Unicorn BK pom slides on yellow, blue and pink](public/media/three-colors.jpg)
 
-## Change the shop
+## About the site
 
-Edit `public/js/shop.js`. It holds the two prices, sizes, photos of past work and email.
+Every pair is made to order, so this isn't a typical online store. The site works like an art gallery. Visitors look through photos of finished pairs, find what they love, and pre-order a design of their own.
 
-To add a photo, put it in `public/media/` and add a line to `works` with its path, its width and height in pixels, where it hangs, and a short title. The title is what you see in an order when someone picks that photo as inspiration.
+The poms come off, so one pair of slides can wear many different looks.
 
-The big photo at the top is the one with `place: "main"`. On phones people swipe across it.
+## What you can do on it
 
-The About page is `public/about.html`. Change the words right in that file.
+- **Browse the gallery.** Large photos of our work, each with a full screen view.
+- **Save ideas.** Pick any photo as inspiration and it gets added to your pre-order.
+- **Pre-order a custom pair.** Describe your colors and style, choose slides or extra poms, and see the total update as you go.
+- **Read our story** on the About us page.
 
-## Put it on GitHub
+It works on phones, tablets and computers.
 
-1. Make an empty repo on GitHub called `blackunicornbk`.
-2. Open this folder in VS Code and run this in the terminal:
+## Built with
 
-```
-git init
-git add .
-git commit -m "First version of the site"
-git branch -M main
-git remote add origin https://github.com/sumayiamoore/blackunicornbk.git
-git push -u origin main
-```
+- HTML, CSS and JavaScript, with no frameworks
+- Google Apps Script and Google Sheets to collect pre-orders
+- Cloudflare for hosting, which updates the site on every push to `main`
 
-## Put it on Cloudflare
+## Project files
 
-Connect the repo in the Cloudflare dashboard, under Workers & Pages.
+| Path | What it is |
+| --- | --- |
+| `public/index.html` | Home page, gallery and pre-order form |
+| `public/about.html` | About us page |
+| `public/js/shop.js` | Prices, sizes and gallery photos |
+| `public/js/main.js` | Gallery and pre-order form code |
+| `public/css/style.css` | Styles for both pages |
+| `google-sheet/Code.gs` | Saves pre-orders to a Google Sheet |
 
-- If it asks for a **deploy command**, keep `npx wrangler deploy`. Leave the build command empty.
-- If it asks for a **build output directory** (Pages), enter `public`. Leave the build command empty.
+Setup and editing notes are in [SETUP.md](SETUP.md).
 
-After that, every push updates the site. Add `blackunicornbk.com` under the project's custom domains.
+## Credits
 
-## Get pre-orders in a Google Sheet
+Designed and built by [Sumayia Moore](https://github.com/sumayiamoore).
 
-1. Make a new Google Sheet. Go to Extensions, then Apps Script.
-2. Delete what is there and paste in `google-sheet/Code.gs`. New order emails go to the Google account you set this up with.
-3. Click Deploy, New deployment, and choose Web app.
-4. Set "Execute as" to **Me** and "Who has access" to **Anyone**. Deploy and allow access.
-5. Copy the web app link (it ends in `/exec`) into `orderLink` in `shop.js`, and push.
-6. Send yourself a test order.
-
-If you change `Code.gs` later, use Deploy, Manage deployments, edit, New version. That keeps the same link.
+Photos, logo and designs belong to Black Unicorn BK. Please don't reuse them without permission.
