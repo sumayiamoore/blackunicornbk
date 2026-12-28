@@ -44,7 +44,8 @@ dd{margin:0}
 .third{grid-column:span 4}
 .order{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(36px,7vw,120px);align-items:start;padding:clamp(90px,12vw,190px) var(--gut)}
 .side{position:sticky;top:calc(var(--bar) + 12px);display:grid;gap:18px;justify-items:start}
-#shot{display:block;max-width:100%;max-height:max(340px,calc(100svh - var(--bar) - 290px));width:auto;height:auto;margin-top:14px}
+.talk{display:grid;gap:14px;justify-items:start;width:100%;padding-top:18px;border-top:1px solid var(--line)}
+#shot{display:block;max-width:100%;max-height:max(300px,calc(100svh - var(--bar) - 440px));width:auto;height:auto;margin-top:14px}
 h2{font-size:clamp(40px,4.8vw,72px);line-height:1.08}
 form,.done{scroll-margin-top:calc(var(--bar) + 24px);display:grid;gap:40px;align-content:start}
 fieldset{border:0;margin:0;padding:0}
@@ -67,6 +68,11 @@ legend{padding:0;margin-bottom:10px;color:var(--soft)}
 .row label,form>label{display:grid;gap:4px;color:var(--soft)}
 .row input,.row select,textarea{width:100%;min-height:46px;padding:8px 0;border:0;border-bottom:1px solid #8a8a8a;border-radius:0;background:transparent;color:#000;font-size:17px}
 .row input:focus,.row select:focus,textarea:focus{outline:0;border-color:#000;box-shadow:0 1px 0 #000}
+.when{display:grid;gap:8px}
+.row .tick{display:flex;align-items:center;gap:10px;min-height:44px;color:#000;font-size:17px;cursor:pointer}
+.row .tick input{flex:none;width:20px;height:20px;min-height:0;margin:0;padding:0;accent-color:#000;cursor:pointer}
+#readyHint{color:var(--soft,#666);font-size:14px;line-height:1.4}
+#date:disabled{color:#aaa;border-color:var(--line)}
 textarea{resize:vertical}
 small{font-size:14px}
 [aria-invalid=true]{border-color:#c4161c!important}

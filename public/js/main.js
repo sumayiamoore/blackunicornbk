@@ -4,6 +4,11 @@ const el = (tag, props = {}, ...kids) => { const n = Object.assign(document.crea
 
 $("pSlides").textContent = $("eSlides").textContent = `$${SHOP.slidesPrice}`;
 $("pPoms").textContent = $("ePoms").textContent = `$${SHOP.extraPomsPrice}`;
+/* ---------- Book a consultation ---------- */
+const book = $("book");
+if (SHOP.bookingLink) { book.href = SHOP.bookingLink; book.target = "_blank"; book.rel = "noopener"; }
+else book.href = `mailto:${SHOP.email}?subject=${encodeURIComponent("Zoom consultation")}&body=${encodeURIComponent("Hi! I'd like to talk about a custom pair.\n\nDays and times that work for me:\n\nWhat I have in mind:\n")}`;
+
 /* ---------- Gallery of past work ---------- */
 SHOP.works.forEach((w, i) => {
   const view = el("button", { type: "button", className: "view" }, el("img", { src: w.photo, alt: w.title, width: w.w, height: w.h, loading: i ? "lazy" : "eager" }));
@@ -50,31 +55,34 @@ const liked = () => SHOP.works.map((_, i) => i).filter(i => $(`like-${i}`).check
 document.querySelectorAll(".step button").forEach(b => b.onclick = () => { const n = b.dataset.for; set(n, Math.min(50, Math.max(0, num(n) + Number(b.dataset.by)))); $("error").textContent = ""; $(n).removeAttribute("aria-invalid"); update(); });
 function update() {
   $("price").textContent = `$${total().toLocaleString("en-US")}`;
+  const asap = $("asap").checked;
+  $("date").disabled = asap; $("date").required = !asap; $("dateHint").hidden = asap;
+  if (asap) $("date").removeAttribute("aria-invalid");
   const slides = num("slides") > 0;
   $("sizeBox").hidden = !slides; $("size").required = slides;
   save();
 }
 /* Keep a half-filled form if the page reloads (this tab only). */
 const KEEP = ["design", "slides", "poms", "size", "date", "name", "email", "phone"];
-function save() { try { sessionStorage.setItem("bu-preorder", JSON.stringify({ ...Object.fromEntries(KEEP.map(k => [k, get(k)])), likes: liked() })); } catch {} }
-try { const o = JSON.parse(sessionStorage.getItem("bu-preorder")) || {}; for (const k of KEEP) if (o[k]) { const v = get(k); set(k, o[k]); if (!get(k)) set(k, v); } (o.likes || []).forEach(i => { if ($(`like-${i}`)) $(`like-${i}`).checked = true; }); } catch {}
+function save() { try { sessionStorage.setItem("bu-preorder", JSON.stringify({ ...Object.fromEntries(KEEP.map(k => [k, get(k)])), likes: liked(), asap: $("asap").checked })); } catch {} }
+try { const o = JSON.parse(sessionStorage.getItem("bu-preorder")) || {}; for (const k of KEEP) if (o[k]) { const v = get(k); set(k, o[k]); if (!get(k)) set(k, v); } $("asap").checked = !!o.asap; (o.likes || []).forEach(i => { if ($(`like-${i}`)) $(`like-${i}`).checked = true; }); } catch {}
 form.addEventListener("input", e => { e.target.removeAttribute("aria-invalid"); $("error").textContent = ""; update(); });
 update();
 
 /* ---------- Send ---------- */
 const says = {
   design: "Tell us what you want your poms to look like.", slides: "Enter a number from 0 to 50.", poms: "Enter a number from 0 to 50.",
-  size: "Choose a shoe size, or pick Not sure.", date: () => `Pick a date on or after ${nice($("date").min)}.`,
+  size: "Choose a shoe size, or pick Not sure.", date: () => `Pick a date on or after ${nice($("date").min)}, or choose As soon as possible.`,
   name: "Enter your name.", email: "Enter an email like name@example.com."
 };
 function order() {
   return {
     design: get("design").trim(), inspiration: liked().map(i => SHOP.works[i].title).join(", "),
-    slides: num("slides"), extraPoms: num("poms"), total: `$${total()}`, size: num("slides") ? get("size") : "", wantedBy: get("date"),
+    slides: num("slides"), extraPoms: num("poms"), total: `$${total()}`, size: num("slides") ? get("size") : "", wantedBy: $("asap").checked ? "ASAP" : get("date"),
     name: get("name").trim(), email: get("email").trim(), phone: get("phone").trim(), website: get("website")
   };
 }
-const asText = o => [["Design", o.design], ["Photos they like", o.inspiration], ["Slides with poms", String(o.slides)], ["Extra poms", String(o.extraPoms)], ["Total", o.total], ["Size", o.size && `${o.size}${/\d/.test(o.size) ? " (US women's)" : ""}`], ["Wanted by", nice(o.wantedBy)], ["Name", o.name], ["Email", o.email], ["Phone", o.phone]]
+const asText = o => [["Design", o.design], ["Photos they like", o.inspiration], ["Slides with poms", String(o.slides)], ["Extra poms", String(o.extraPoms)], ["Total", o.total], ["Size", o.size && `${o.size}${/\d/.test(o.size) ? " (US women's)" : ""}`], ["Wanted by", o.wantedBy === "ASAP" ? "As soon as possible" : nice(o.wantedBy)], ["Name", o.name], ["Email", o.email], ["Phone", o.phone]]
   .filter(r => r[1]).map(r => r.join(": ")).join("\n");
 
 function finish(sent, o) {
@@ -88,7 +96,7 @@ function finish(sent, o) {
   $("copy").textContent = "Copy the order";
   $("again").textContent = sent ? "Order another pair" : "Go back and edit";
   $("done").focus({ preventScroll: true }); $("done").scrollIntoView({ block: "start" });
-  if (sent) { set("design", ""); set("date", ""); set("slides", 1); set("poms", 0); liked().forEach(i => $(`like-${i}`).checked = false); update(); }
+  if (sent) { set("design", ""); set("date", ""); $("asap").checked = false; set("slides", 1); set("poms", 0); liked().forEach(i => $(`like-${i}`).checked = false); update(); }
 }
 function reopen() { form.hidden = false; $("done").hidden = true; }
 $("again").onclick = () => { reopen(); update(); $("preorder").scrollIntoView(); };

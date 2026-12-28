@@ -6,14 +6,19 @@ const SHOP = {
 
   // Paste the Google Apps Script web app link here (see SETUP.md).
   // Until then, the form asks people to copy their order and message it to you on Instagram.
-  orderLink: "",
+  orderLink: "https://script.google.com/macros/s/AKfycbxJW_ImmoHrUI9Cn23TjiUGDqdZ4pLTpIxDAuPuWwoQp1mnOLFjA04JDAvqP5c0M6EC/exec",
+
+  // Paste your booking page link here (Calendly or Google Calendar).
+  // Until then, the "Book a consultation" button starts an email to you instead.
+  bookingLink: "https://calendly.com/info-bubk/30min",
+  email: "info.bubk@gmail.com",
 
   // Prices in dollars.
   slidesPrice: 75,      // one pair of slides with poms
   extraPomsPrice: 25,   // extra poms, flat
 
   // Soonest day a customer can ask for, counted from today.
-  leadDays: 10,
+  leadDays: 7,
 
   sizes: ["5", "6", "7", "8", "9", "10", "11", "12"],
 
