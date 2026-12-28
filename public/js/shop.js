@@ -4,7 +4,7 @@
 const SHOP = {
   instagram: "https://www.instagram.com/blackunicornbk/",
 
-  // Paste the Google Apps Script web app link here (see README).
+  // Paste the Google Apps Script web app link here (see SETUP.md).
   // Until then, the form asks people to copy their order and message it to you on Instagram.
   orderLink: "",
 
