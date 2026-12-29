@@ -138,3 +138,5 @@ footer a{text-decoration:underline;text-underline-offset:5px;text-decoration-thi
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
 @media(max-width:380px){nav{font-size:16px}}
+
+.error a,#error a{text-decoration:underline;text-underline-offset:4px;border:0;background:none}

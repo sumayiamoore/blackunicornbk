@@ -5,8 +5,8 @@ const SHOP = {
   instagram: "https://www.instagram.com/blackunicornbk/",
 
   // Paste the Google Apps Script web app link here (see SETUP.md).
-  // Until then, the form asks people to copy their order and message it to you on Instagram.
-  orderLink: "https://script.google.com/macros/s/AKfycbxJW_ImmoHrUI9Cn23TjiUGDqdZ4pLTpIxDAuPuWwoQp1mnOLFjA04JDAvqP5c0M6EC/exec",
+  // If an order can't be sent, the form asks people to try again or email it to you.
+  orderLink: "https://script.google.com/macros/s/AKfycbyAHl-u1pyRtM-5uJDeL1d2smYuKcwDCrQ-vUHoMcbxbHwAeKjPxN8bbNPrXW5hzeqQ_w/exec",
 
   // Paste your booking page link here (Calendly or Google Calendar).
   // Until then, the "Book a consultation" button starts an email to you instead.

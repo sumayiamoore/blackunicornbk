@@ -85,25 +85,20 @@ function order() {
 const asText = o => [["Design", o.design], ["Photos they like", o.inspiration], ["Slides with poms", String(o.slides)], ["Extra poms", String(o.extraPoms)], ["Total", o.total], ["Size", o.size && `${o.size}${/\d/.test(o.size) ? " (US women's)" : ""}`], ["Wanted by", o.wantedBy === "ASAP" ? "As soon as possible" : nice(o.wantedBy)], ["Name", o.name], ["Email", o.email], ["Phone", o.phone]]
   .filter(r => r[1]).map(r => r.join(": ")).join("\n");
 
-function finish(sent, o) {
-  const text = asText(o);
+function finish(o) {
   form.hidden = true; $("done").hidden = false;
-  $("doneTitle").textContent = sent ? "We got it" : "One more step";
-  $("doneText").textContent = sent ? `Thanks, ${o.name.split(" ")[0]}. We'll email ${o.email} to go over your design.` : `Your order hasn't been sent yet. Copy it, then send it to us in a message on Instagram.`;
-  $("summary").textContent = text;
-  $("dm").hidden = $("copy").hidden = sent;
-  $("dm").href = SHOP.instagram;
-  $("copy").textContent = "Copy the order";
-  $("again").textContent = sent ? "Order another pair" : "Go back and edit";
+  $("doneText").textContent = `Thanks, ${o.name.split(" ")[0]}. We'll email ${o.email} to go over your design.`;
+  $("summary").textContent = asText(o);
   $("done").focus({ preventScroll: true }); $("done").scrollIntoView({ block: "start" });
-  if (sent) { set("design", ""); set("date", ""); $("asap").checked = false; set("slides", 1); set("poms", 0); liked().forEach(i => $(`like-${i}`).checked = false); update(); }
+  set("design", ""); set("date", ""); $("asap").checked = false; set("slides", 1); set("poms", 0); liked().forEach(i => $(`like-${i}`).checked = false); update();
+}
+/* The form stays filled in, so they can try again or email the same order. */
+function notSent(o) {
+  const mail = el("a", { href: `mailto:${SHOP.email}?subject=${encodeURIComponent("Pre-order from " + o.name)}&body=${encodeURIComponent(asText(o))}`, textContent: "email it to us" });
+  $("error").replaceChildren("Your pre-order didn't go through. Try again, or ", mail, ".");
 }
 function reopen() { form.hidden = false; $("done").hidden = true; }
 $("again").onclick = () => { reopen(); update(); $("preorder").scrollIntoView(); };
-$("copy").onclick = async () => {
-  try { await navigator.clipboard.writeText($("summary").textContent); $("copy").textContent = "Copied"; }
-  catch { getSelection().selectAllChildren($("summary")); $("copy").textContent = "Selected, now copy it"; }
-};
 form.addEventListener("submit", async e => {
   e.preventDefault();
   const bad = [...form.querySelectorAll("input,select,textarea")].filter(f => {
@@ -114,7 +109,8 @@ form.addEventListener("submit", async e => {
   if (bad.length) { const m = says[bad[0].name]; $("error").textContent = typeof m === "function" ? m() : m; bad[0].focus(); return; }
   if (!total()) { $("error").textContent = "Add at least one pair of slides or extra poms."; $("slides").focus(); return; }
   const o = order(), send = $("send");
-  if (!SHOP.orderLink) return finish(false, o);
+  if (!SHOP.orderLink) return notSent(o);
+  $("error").textContent = "";
   send.disabled = true; send.textContent = "Sending your pre-order";
   let ok = false;
   try {
@@ -123,6 +119,6 @@ form.addEventListener("submit", async e => {
     ok = (await r.json()).ok === true;
   } catch {}
   send.disabled = false; send.textContent = "Send pre-order";
-  finish(ok, o);
+  if (ok) finish(o); else notSent(o);
 });
 }
