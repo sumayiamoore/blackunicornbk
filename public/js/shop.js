@@ -6,7 +6,7 @@ const SHOP = {
 
   // Paste the Google Apps Script web app link here (see SETUP.md).
   // If an order can't be sent, the form asks people to try again or email it to you.
-  orderLink: "https://script.google.com/macros/s/AKfycbyAHl-u1pyRtM-5uJDeL1d2smYuKcwDCrQ-vUHoMcbxbHwAeKjPxN8bbNPrXW5hzeqQ_w/exec",
+  orderLink: "https://script.google.com/macros/s/AKfycbwqV0xqZ7GWjhahptiayV0mkiS1v4HNSKU9OiO88nPS7VeEHByBqbqOL19ZJnKcTnVlCA/exec",
 
   // Paste your booking page link here (Calendly or Google Calendar).
   // Until then, the "Book a consultation" button starts an email to you instead.
