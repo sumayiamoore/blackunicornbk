@@ -36,6 +36,7 @@
     <dl>
       <div><dt>Slides with poms</dt><dd id="pSlides"></dd></div>
       <div><dt>Extra poms</dt><dd id="pPoms"></dd></div>
+      <div><dt>Poms on your own slides</dt><dd><a class="book">Book a consultation</a></dd></div>
     </dl>
     <a class="btn" href="#preorder">Pre-order yours</a>
   </div>
@@ -54,8 +55,9 @@
     <h2>Pre-order yours</h2>
     <p>Tell us your colors, your style or the photo you love, and we'll make your pair by hand.</p>
     <div class="talk">
-      <p>Have your own cloth, a custom order or specific colors in mind? Book a 15 to 30 minute Zoom consultation and we'll talk it through.</p>
-      <a class="btn alt" id="book">Book a consultation</a>
+      <p>We provide the slides, but we can customize any slide if you bring your own. Once you drop them off, they take 3 to 5 business days to customize. Pricing depends on the slide, so book a consultation first.</p>
+      <p>Have your own cloth, a custom order or specific colors in mind? We can talk that through too. It's a 15 to 30 minute Zoom call.</p>
+      <a class="btn alt book">Book a consultation</a>
     </div>
     <img id="shot" src="media/patchwork-poms.jpg" alt="A pair of red, green and gold pom slides">
   </div>
@@ -63,6 +65,14 @@
   <form id="form" novalidate>
     <label>What do you want your poms to look like?<textarea id="design" name="design" rows="4" maxlength="1500" required aria-describedby="designHint"></textarea><small id="designHint">Colors, prints, a mood, an outfit you're matching. Anything helps.</small></label>
     <fieldset><legend>Any of our work you like? (optional)</legend><div id="likes"></div></fieldset>
+    <fieldset id="clothBox"><legend>Already have your cloth? Add a photo (optional)</legend>
+      <div class="cloth">
+        <label class="btn alt"><input id="cloth" type="file" accept="image/*" aria-describedby="clothNote"><span id="clothText">Upload photo</span></label>
+        <img id="clothShow" alt="The cloth photo you chose" hidden>
+        <button id="clothOff" type="button" hidden>Remove</button>
+      </div>
+      <small id="clothNote" role="status"></small>
+    </fieldset>
     <fieldset class="counts"><legend>How many?</legend>
       <div class="count"><label for="slides">Slides with poms</label><span id="eSlides"></span><div class="step"><button type="button" data-for="slides" data-by="-1" aria-label="One less pair of slides">&minus;</button><input id="slides" name="slides" type="number" min="0" max="50" value="1" inputmode="numeric" required><button type="button" data-for="slides" data-by="1" aria-label="One more pair of slides">+</button></div></div>
       <div class="count"><label for="poms">Extra poms</label><span id="ePoms"></span><div class="step"><button type="button" data-for="poms" data-by="-1" aria-label="One less extra poms">&minus;</button><input id="poms" name="poms" type="number" min="0" max="50" value="0" inputmode="numeric" required><button type="button" data-for="poms" data-by="1" aria-label="One more extra poms">+</button></div></div>

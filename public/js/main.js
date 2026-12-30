@@ -5,9 +5,10 @@ const el = (tag, props = {}, ...kids) => { const n = Object.assign(document.crea
 $("pSlides").textContent = $("eSlides").textContent = `$${SHOP.slidesPrice}`;
 $("pPoms").textContent = $("ePoms").textContent = `$${SHOP.extraPomsPrice}`;
 /* ---------- Book a consultation ---------- */
-const book = $("book");
+document.querySelectorAll(".book").forEach(book => {
 if (SHOP.bookingLink) { book.href = SHOP.bookingLink; book.target = "_blank"; book.rel = "noopener"; }
 else book.href = `mailto:${SHOP.email}?subject=${encodeURIComponent("Zoom consultation")}&body=${encodeURIComponent("Hi! I'd like to talk about a custom pair.\n\nDays and times that work for me:\n\nWhat I have in mind:\n")}`;
+});
 
 /* ---------- Gallery of past work ---------- */
 SHOP.works.forEach((w, i) => {
@@ -69,6 +70,39 @@ try { const o = JSON.parse(sessionStorage.getItem("bu-preorder")) || {}; for (co
 form.addEventListener("input", e => { e.target.removeAttribute("aria-invalid"); $("error").textContent = ""; update(); });
 update();
 
+/* ---------- Photo of their cloth ---------- */
+let photo = "", reading = Promise.resolve(), turnNo = 0;
+function showPhoto(data) {
+  photo = data;
+  $("clothShow").hidden = $("clothOff").hidden = !data;
+  if (data) $("clothShow").src = data; else $("clothShow").removeAttribute("src");
+  $("clothText").textContent = data ? "Change photo" : "Upload photo";
+}
+/* Shrinks the photo so it sends quickly from a phone. */
+async function shrink(file) {
+  const url = await new Promise((ok, no) => { const r = new FileReader(); r.onload = () => ok(r.result); r.onerror = no; r.readAsDataURL(file); });
+  const pic = new Image(); pic.src = url; await pic.decode();
+  const s = Math.min(1, 1600 / Math.max(pic.naturalWidth, pic.naturalHeight));
+  const c = el("canvas", { width: Math.max(1, Math.round(pic.naturalWidth * s)), height: Math.max(1, Math.round(pic.naturalHeight * s)) }), x = c.getContext("2d");
+  x.fillStyle = "#fff"; x.fillRect(0, 0, c.width, c.height); x.drawImage(pic, 0, 0, c.width, c.height);
+  const out = c.toDataURL("image/jpeg", 0.82);
+  if (!out.startsWith("data:image/jpeg;base64,/9j/")) throw new Error("not a photo");
+  return out;
+}
+function takePhoto(file) {
+  if (!file) return;
+  const mine = ++turnNo;
+  $("clothNote").textContent = "";
+  reading = shrink(file).then(d => { if (mine === turnNo) showPhoto(d); })
+    .catch(() => { if (mine === turnNo) { showPhoto(""); $("clothNote").textContent = "That photo wouldn't open. Try a JPG or PNG."; } });
+}
+$("cloth").onchange = e => { takePhoto(e.target.files[0]); e.target.value = ""; };
+$("clothOff").onclick = () => { turnNo++; showPhoto(""); $("cloth").focus(); };
+const box = $("clothBox");
+box.addEventListener("dragover", e => { e.preventDefault(); box.classList.add("over"); });
+box.addEventListener("dragleave", () => box.classList.remove("over"));
+box.addEventListener("drop", e => { e.preventDefault(); box.classList.remove("over"); takePhoto(e.dataTransfer.files[0]); });
+
 /* ---------- Send ---------- */
 const says = {
   design: "Tell us what you want your poms to look like.", slides: "Enter a number from 0 to 50.", poms: "Enter a number from 0 to 50.",
@@ -79,23 +113,23 @@ function order() {
   return {
     design: get("design").trim(), inspiration: liked().map(i => SHOP.works[i].title).join(", "),
     slides: num("slides"), extraPoms: num("poms"), total: `$${total()}`, size: num("slides") ? get("size") : "", wantedBy: $("asap").checked ? "ASAP" : get("date"),
-    name: get("name").trim(), email: get("email").trim(), phone: get("phone").trim(), website: get("website")
+    name: get("name").trim(), email: get("email").trim(), phone: get("phone").trim(), website: get("website"), photo: photo.split(",")[1] || ""
   };
 }
-const asText = o => [["Design", o.design], ["Photos they like", o.inspiration], ["Slides with poms", String(o.slides)], ["Extra poms", String(o.extraPoms)], ["Total", o.total], ["Size", o.size && `${o.size}${/\d/.test(o.size) ? " (US women's)" : ""}`], ["Wanted by", o.wantedBy === "ASAP" ? "As soon as possible" : nice(o.wantedBy)], ["Name", o.name], ["Email", o.email], ["Phone", o.phone]]
+const asText = o => [["Design", o.design], ["Photos they like", o.inspiration], ["Slides with poms", String(o.slides)], ["Extra poms", String(o.extraPoms)], ["Total", o.total], ["Size", o.size && `${o.size}${/\d/.test(o.size) ? " (US women's)" : ""}`], ["Wanted by", o.wantedBy === "ASAP" ? "As soon as possible" : nice(o.wantedBy)], ["Name", o.name], ["Email", o.email], ["Phone", o.phone], ["Cloth photo", o.photo && "Yes"]]
   .filter(r => r[1]).map(r => r.join(": ")).join("\n");
 
-function finish(o) {
+function finish(o, gotPhoto) {
   form.hidden = true; $("done").hidden = false;
-  $("doneText").textContent = `Thanks, ${o.name.split(" ")[0]}. We'll email ${o.email} to go over your design.`;
+  $("doneText").textContent = `Thanks, ${o.name.split(" ")[0]}. We'll email ${o.email} to go over your design.${o.photo && !gotPhoto ? ` Your cloth photo didn't come through, so please email it to ${SHOP.email}.` : ""}`;
   $("summary").textContent = asText(o);
   $("done").focus({ preventScroll: true }); $("done").scrollIntoView({ block: "start" });
-  set("design", ""); set("date", ""); $("asap").checked = false; set("slides", 1); set("poms", 0); liked().forEach(i => $(`like-${i}`).checked = false); update();
+  set("design", ""); set("date", ""); $("asap").checked = false; set("slides", 1); set("poms", 0); liked().forEach(i => $(`like-${i}`).checked = false); showPhoto(""); update();
 }
 /* The form stays filled in, so they can try again or email the same order. */
 function notSent(o) {
   const mail = el("a", { href: `mailto:${SHOP.email}?subject=${encodeURIComponent("Pre-order from " + o.name)}&body=${encodeURIComponent(asText(o))}`, textContent: "email it to us" });
-  $("error").replaceChildren("Your pre-order didn't go through. Try again, or ", mail, ".");
+  $("error").replaceChildren("Your pre-order didn't go through. Try again, or ", mail, o.photo ? " and attach your cloth photo." : ".");
 }
 function reopen() { form.hidden = false; $("done").hidden = true; }
 $("again").onclick = () => { reopen(); update(); $("preorder").scrollIntoView(); };
@@ -108,17 +142,19 @@ form.addEventListener("submit", async e => {
   });
   if (bad.length) { const m = says[bad[0].name]; $("error").textContent = typeof m === "function" ? m() : m; bad[0].focus(); return; }
   if (!total()) { $("error").textContent = "Add at least one pair of slides or extra poms."; $("slides").focus(); return; }
-  const o = order(), send = $("send");
-  if (!SHOP.orderLink) return notSent(o);
+  const send = $("send");
+  if (send.disabled) return;
   $("error").textContent = "";
   send.disabled = true; send.textContent = "Sending your pre-order";
-  let ok = false;
-  try {
+  await reading;
+  const o = order();
+  let ok = false, gotPhoto = false;
+  if (SHOP.orderLink) try {
     // Plain text on purpose: Google Apps Script does not accept a JSON content type from a browser.
-    const r = await fetch(SHOP.orderLink, { method: "POST", body: JSON.stringify(o), signal: AbortSignal.timeout(20000) });
-    ok = (await r.json()).ok === true;
+    const r = await fetch(SHOP.orderLink, { method: "POST", body: JSON.stringify(o), signal: AbortSignal.timeout(o.photo ? 60000 : 20000) }), a = await r.json();
+    ok = a.ok === true; gotPhoto = a.photo === true;
   } catch {}
   send.disabled = false; send.textContent = "Send pre-order";
-  if (ok) finish(o); else notSent(o);
+  if (ok) finish(o, gotPhoto); else notSent(o);
 });
 }
